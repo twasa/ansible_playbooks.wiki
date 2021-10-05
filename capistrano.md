@@ -8,6 +8,7 @@
 - 強大的轉換功能，部屬腳本不需要放在目的端
 - 支援 Multiple stages，可自行定義不同環境比如 qa, staging, production
 - 可以平行處理
+- 可以執行rollback
 - 可以依照不同需求區分 Server roles 來執行不同的事務
 
 ## 使用注意事項
