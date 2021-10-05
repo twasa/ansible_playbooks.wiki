@@ -4,6 +4,7 @@
 
 ## 功能
 - 主要依賴SSH連線
+- 支援版控功能比如git, svn
 - 強大的轉換功能，部屬腳本不需要放在目的端
 - 支援 Multiple stages，可自行定義不同環境比如 qa, staging, production
 - 可以平行處理
