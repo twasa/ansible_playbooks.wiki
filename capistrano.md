@@ -107,8 +107,8 @@ Dir.glob("lib/capistrano/tasks/*.rake").each { |r| import r }
 
 ## deploy.rb (global configuration, 放置變數與要做的事情)
 - 可以定義變數，比如基本的應用程式名稱、repo rul, ......
-- 可以定義要做的事務(tasks)，建議放在namespace區塊內(Block)
-- namespace 區塊與 task 範例如下
+- 可以定義在甚麼role上要執行的事務(tasks)，建議放在namespace區塊內(Block)
+- namespace 區塊與 task on roles範例如下
 ```ruby
 namespace :deploy do
   task :init do
