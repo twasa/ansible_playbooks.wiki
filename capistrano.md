@@ -111,6 +111,27 @@ Dir.glob("lib/capistrano/tasks/*.rake").each { |r| import r }
 ## deploy.rb (global configuration, 放置變數與要做的事情)
 - 可以定義變數，比如基本的應用程式名稱、repo rul, ......
 - 可以定義要做的事務(tasks)，建議放在namespace區塊內(Block)
+- namespace 區塊與 task 範例如下
+```ruby
+namespace :deploy do
+  task :init do
+    on roles(:web) do
+      execute "cd #{release_path} && chmod +x init &&  php init --env=Production --overwrite=n"
+    end
+    on roles(:cron) do
+      execute "if [ -f /etc/supervisord.conf ]; then supervisorctl reread && supervisorctl update &&  supervisorctl restart all ; fi"
+    end
+  end
+
+```
+
+```ruby
+namespace :notify do
+  task :finishnotify do
+        sh "curl -X POST -H 'Content-Type: application/json' -d '{\"chat_id\": \"xxxxx\", \"text\": \"[deploy:] xxxxx/back deploy success\"}' https://api.telegram.org/botxxxxxxxx/sendMessage"
+  end
+end
+```
 
 ## stages(不同環境的Configuration)
 ```ruby
