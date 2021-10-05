@@ -144,7 +144,7 @@ role :web, %w{deployman@192.168.50.217}
 
 ## cap 指令語法
 ```shell
-cap <stages like uat, production> <action like deploy>:<application name>
+cap <stages like uat, production> <action like deploy>
 
 # deploy to production
 cap production deploy
