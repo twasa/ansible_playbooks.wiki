@@ -20,8 +20,6 @@
 -  可以藉由 cap install 生成
 -  也可生成多個stage cap install STAGES=local,sandbox,qa,production
 ```txt
-# 
-
 ├── Capfile
 ├── config
 │   ├── deploy
@@ -35,8 +33,6 @@
 
 ## 佈署目的端結構
 ```txt
-# set :deploy_to, '/var/www/my_app_name'
-
 ├── current -> /var/www/my_app_name/releases/20150120114500/
 ├── releases
 │   ├── 20150080072500
